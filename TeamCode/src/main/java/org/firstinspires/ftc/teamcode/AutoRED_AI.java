@@ -187,9 +187,9 @@ public class AutoRED_AI extends CommandOpMode {
             // If AprilTag detected, schedule a TurnToCommand to adjust heading (command-based)
             if (valid) {
                 // Use relative turn based on the AprilTag X offset
-                double turnAngle = -Math.toRadians(aprilTagX);
+                double turnAngle = Math.toRadians(aprilTagX);
                 // Schedule a TurnCommand (relative turn). Use radians.
-                schedule(new TurnCommand(follower, turnAngle, false));
+                schedule(new TurnCommand(follower, Math.abs(turnAngle), turnAngle < 0));
             }
 
             // Wait for shooter speed (only blocking wait we keep)
